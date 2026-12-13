@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ target.profile.display_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card p-4 mb-3"><div class="d-flex align-items-center gap-3 flex-wrap">
+  {% include "_avatar.html" with u=target size="avatar-lg" %}
+  <div class="flex-grow-1"><h4 class="mb-0">{{ target.profile.display_name }}</h4><div class="muted">@{{ target.username }}</div>
+    {% if rel == "self" %}<div class="muted small">{{ target.email }}{% if target.profile.mobile %} &middot; {{ target.profile.mobile }}{% endif %}</div>{% endif %}
+    <p class="mb-0 mt-2">{{ target.profile.bio|default:"No bio yet." }}</p>
+    <div class="muted small mt-1">Joined {{ target.date_joined|date:"d M Y" }}</div></div>
+  <div>
+    {% if rel == "self" %}<a class="btn btn-brand" href="{% url 'accounts:profile_edit' %}"><i class="bi bi-pencil"></i> Edit profile</a>
+    {% elif rel == "none" %}<form method="post" action="{% url 'friends:send' target.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="btn btn-brand"><i class="bi bi-person-plus"></i> Add friend</button></form>
+    {% elif rel == "sent" %}<span class="badge text-bg-secondary">Request sent</span>
+    {% elif rel == "received" %}<a class="btn btn-brand" href="{% url 'friends:requests' %}">Respond to request</a>
+    {% else %}<span class="badge text-bg-success"><i class="bi bi-check2"></i> Friends</span>{% endif %}
+  </div></div></div>
+{% if rel == "self" or rel == "friends" %}
+  <h5 class="mb-3">Posts</h5>
+  {% for post in posts %}{% include "posts/_post_card.html" %}{% empty %}<div class="card p-4 text-center muted">No posts yet.</div>{% endfor %}
+{% else %}<div class="card p-4 text-center muted"><i class="bi bi-lock"></i> Posts are visible to friends only.</div>{% endif %}
+</div></div>
+{% endblock %}

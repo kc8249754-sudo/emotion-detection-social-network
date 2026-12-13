@@ -1,0 +1,15 @@
+{
+  "emotion": {
+    "model_name": "Binary Relevance + Linear SVM",
+    "f1_macro_test": 0.4613951805573065,
+    "f1_micro_test": 0.5438038436050364
+  },
+  "sentiment": {
+    "model_name": "Linear SVM (calibrated)",
+    "f1_macro_test": 0.5763768150353732
+  },
+  "cyberbullying": {
+    "model_name": "Logistic Regression",
+    "f1_test": 0.9041713641488163
+  }
+}

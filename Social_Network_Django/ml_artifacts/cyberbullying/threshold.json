@@ -1,0 +1,5 @@
+{
+  "threshold": 0.57,
+  "rule": "Flagged if P(cyberbullying) >= threshold; chosen on validation (recall target met)",
+  "target_recall": 0.85
+}

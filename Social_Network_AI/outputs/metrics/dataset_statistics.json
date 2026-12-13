@@ -1,0 +1,42 @@
+{
+  "emotion": {
+    "source": "downloader kit CSV (downloaded_datasets/goemotions, simplified, official splits)",
+    "n_labels": 28,
+    "rows_after_cleaning": {
+      "train": 43112,
+      "validation": 5410,
+      "test": 5421
+    },
+    "training_rows_used": 43112,
+    "multi_label_share_train": 0.16406105028762294
+  },
+  "sentiment": {
+    "source": "downloader kit CSV (downloaded_datasets/tweeteval_sentiment_3class; 0=negative 1=neutral 2=positive)",
+    "label_mapping": {
+      "0": "Negative",
+      "1": "Neutral",
+      "2": "Positive"
+    },
+    "rows_after_cleaning": {
+      "train": 45585,
+      "validation": 2000,
+      "test": 12280
+    },
+    "training_rows_used": 45585,
+    "sentiment140_rows": null,
+    "note": "Sentiment140 has no neutral class; it is NOT used to train the 3-class model."
+  },
+  "cyberbullying": {
+    "source": "cyberbullying_original.csv",
+    "annotation_mapping": "label=0 for ['not_cyberbullying'], label=1 for all other classes",
+    "rows_after_dedup": 45419,
+    "split": {
+      "train": 31793,
+      "val": 6813,
+      "test": 6813
+    },
+    "positive_share": 0.8282216693454282,
+    "training_rows_used": 31793,
+    "limitation": "Labels describe bullying-type tweets in a public Twitter dataset, not a legal definition; advisory flag only."
+  }
+}

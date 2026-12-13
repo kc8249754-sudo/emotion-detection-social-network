@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Find people{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="card p-3 mb-3"><form method="get" class="d-flex gap-2"><input class="form-control" name="q" value="{{ q }}" placeholder="Search people by name or username" autofocus>
+  <button class="btn btn-brand"><i class="bi bi-search"></i></button></form></div>
+{% for u, rel in results %}
+<div class="card p-3 mb-2"><div class="d-flex align-items-center gap-3">
+  {% include "_avatar.html" with u=u size="" %}
+  <div class="flex-grow-1"><a class="fw-semibold text-decoration-none" href="{% url 'accounts:user_profile' u.username %}">{{ u.profile.display_name }}</a><div class="muted small">@{{ u.username }}</div></div>
+  {% if rel == "none" %}<form method="post" action="{% url 'friends:send' u.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'friends:search' %}?q={{ q|urlencode }}"><button class="btn btn-sm btn-brand"><i class="bi bi-person-plus"></i> Add friend</button></form>
+  {% elif rel == "sent" %}<span class="badge text-bg-secondary">Request sent</span>
+  {% elif rel == "received" %}<a class="btn btn-sm btn-outline-primary" href="{% url 'friends:requests' %}">Respond</a>
+  {% else %}<span class="badge text-bg-success">Friends</span>{% endif %}
+</div></div>
+{% empty %}{% if q %}<div class="card p-4 text-center muted">No people found for "{{ q }}".</div>{% else %}<div class="card p-4 text-center muted">Type a name to find friends.</div>{% endif %}{% endfor %}
+</div></div>
+{% endblock %}

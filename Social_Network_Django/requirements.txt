@@ -1,0 +1,7 @@
+Django>=5.2,<7
+Pillow>=10.0
+# Must match the scikit-learn version printed by the training notebook (also stored in each metadata.json)
+scikit-learn>=1.4
+numpy>=1.26
+scipy>=1.11
+joblib>=1.3

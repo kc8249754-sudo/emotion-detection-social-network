@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-10T11:43:12+00:00",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.18",
+  "quick_run": false,
+  "seed": 42,
+  "tfidf_max_features": 50000,
+  "preprocessing": "inference.predict.clean_text + TfidfVectorizer(token_pattern=\"(?u)[\\\\w']+|[!?]+\", ngram_range=(1,2))",
+  "task": "3-class sentiment",
+  "model_name": "Linear SVM (calibrated)",
+  "dataset": "downloader kit CSV (downloaded_datasets/tweeteval_sentiment_3class; 0=negative 1=neutral 2=positive)",
+  "validation_f1_macro": 0.6465705548418382,
+  "test_metrics": {
+    "accuracy": 0.6010586319218241,
+    "precision_macro": 0.6045690805186169,
+    "recall_macro": 0.5837674049113121,
+    "f1_macro": 0.5763768150353732
+  },
+  "score_meaning": "predicted-class probability (calibrated where the estimator supports it)"
+}

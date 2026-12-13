@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-3">Admin dashboard</h4>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><a class="text-decoration-none text-reset" href="{% url 'administration:users' %}"><div class="card stat-card p-3"><div class="muted"><i class="bi bi-people"></i> Total users</div><div class="display-6">{{ total_users }}</div></div></a></div>
+  <div class="col-6 col-lg-3"><a class="text-decoration-none text-reset" href="{% url 'administration:posts' %}"><div class="card stat-card p-3"><div class="muted"><i class="bi bi-card-text"></i> Total posts</div><div class="display-6">{{ total_posts }}</div></div></a></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card p-3"><div class="muted"><i class="bi bi-chat"></i> Total comments</div><div class="display-6">{{ total_comments }}</div></div></div>
+  <div class="col-6 col-lg-3"><a class="text-decoration-none text-reset" href="{% url 'administration:flagged' %}"><div class="card stat-card p-3"><div class="muted"><i class="bi bi-flag"></i> Flagged posts</div><div class="display-6 text-danger">{{ flagged_posts }}</div></div></a></div>
+</div>
+<div class="card p-3"><h6>AI model status</h6>
+  <table class="table table-sm mb-2"><thead><tr><th>Task</th><th>Artifacts</th><th>Registered model</th><th>Test F1</th></tr></thead><tbody>
+  {% for task, ok in artifact_status.items %}<tr><td class="text-capitalize">{{ task }}</td>
+    <td>{% if ok %}<span class="badge text-bg-success">Loaded</span>{% else %}<span class="badge text-bg-danger">Missing</span>{% endif %}</td>
+    <td>{% for m in ml_models %}{% if m.model_type|lower == task %}{{ m.model_name }} <span class="badge text-bg-light">{{ m.status }}</span>{% endif %}{% endfor %}</td>
+    <td>{% for m in ml_models %}{% if m.model_type|lower == task %}{{ m.evaluation_f1_score|floatformat:3|default:"-" }}{% endif %}{% endfor %}</td></tr>{% endfor %}</tbody></table>
+  <div class="muted small">Missing artifacts: copy the notebook's <code>models/*</code> folders into <code>ml_artifacts/</code>, then run <code>python manage.py register_models</code>.</div>
+</div>
+{% endblock %}

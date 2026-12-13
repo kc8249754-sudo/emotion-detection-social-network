@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero text-center mb-5" style="margin:-1.5rem -12px 0">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Share. Connect. Understand emotions.</h1>
+    <p class="lead mx-auto" style="max-width:640px">A friendly network where every post reveals the emotions behind it and every comment thread shows how people feel.</p>
+    <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg me-2">Create account</a>
+    <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg">Log in</a>
+  </div>
+</section>
+<div class="row g-4 text-center">
+  <div class="col-md-4"><div class="card h-100 p-4"><i class="bi bi-emoji-heart-eyes feature-icon"></i><h5 class="mt-2">Multi-label emotions</h5>
+    <p class="muted mb-0">A post can carry several emotions at once, e.g. excitement and fear, each with a score.</p></div></div>
+  <div class="col-md-4"><div class="card h-100 p-4"><i class="bi bi-bar-chart feature-icon"></i><h5 class="mt-2">Comment sentiment</h5>
+    <p class="muted mb-0">Every comment is classified Positive, Negative or Neutral and summarised in a chart under the post.</p></div></div>
+  <div class="col-md-4"><div class="card h-100 p-4"><i class="bi bi-shield-check feature-icon"></i><h5 class="mt-2">Safer community</h5>
+    <p class="muted mb-0">Potentially abusive posts are flagged for administrator review. Flags are advisory, never automatic proof.</p></div></div>
+</div>
+{% endblock %}

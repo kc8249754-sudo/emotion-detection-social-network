@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+<div class="card p-4"><h4 class="mb-3">Edit profile</h4>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  {% for f in form %}
+  <div class="mb-3"><label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+    {% if f.name == "bio" %}<textarea class="form-control {% if f.errors %}is-invalid{% endif %}" rows="3" name="bio" id="{{ f.id_for_label }}" maxlength="300">{{ f.value|default:'' }}</textarea>
+    {% elif f.name == "profile_image" %}<input class="form-control {% if f.errors %}is-invalid{% endif %}" type="file" name="profile_image" accept="image/*" id="{{ f.id_for_label }}">
+    {% else %}<input class="form-control {% if f.errors %}is-invalid{% endif %}" type="{{ f.field.widget.input_type }}" name="{{ f.html_name }}" id="{{ f.id_for_label }}" value="{{ f.value|default:'' }}" required>{% endif %}
+    {% for e in f.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</div>
+  {% endfor %}
+  <button class="btn btn-brand">Save changes</button> <a class="btn btn-link" href="{% url 'accounts:profile' %}">Cancel</a>
+</form></div></div></div>
+{% endblock %}

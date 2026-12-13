@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+db.sqlite3
+Social_Network_Django/media/*
+!Social_Network_Django/media/.gitkeep
+.env
+# large datasets: re-download with download_datasets.py
+downloaded_datasets/
+Social_Network_AI/data/*/*
+# executed notebook with embedded images is large; keep the clean one
+*_executed_full_run.ipynb

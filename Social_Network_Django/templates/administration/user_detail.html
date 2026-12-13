@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ target.username }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<a class="btn btn-link ps-0" href="{% url 'administration:users' %}"><i class="bi bi-arrow-left"></i> All users</a>
+<div class="card p-4"><div class="d-flex align-items-center gap-3 mb-3">{% include "_avatar.html" with u=target size="avatar-lg" %}
+  <div><h5 class="mb-0">{{ target.profile.display_name }}</h5><div class="muted">@{{ target.username }}</div>
+  {% if target.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">Inactive</span>{% endif %}</div></div>
+  <dl class="row mb-3"><dt class="col-sm-4">Email</dt><dd class="col-sm-8">{{ target.email }}</dd><dt class="col-sm-4">Mobile</dt><dd class="col-sm-8">{{ target.profile.mobile|default:"-" }}</dd>
+    <dt class="col-sm-4">Bio</dt><dd class="col-sm-8">{{ target.profile.bio|default:"-" }}</dd><dt class="col-sm-4">Registered</dt><dd class="col-sm-8">{{ target.date_joined|date:"d M Y H:i" }}</dd>
+    <dt class="col-sm-4">Posts / Comments</dt><dd class="col-sm-8">{{ n_posts }} / {{ n_comments }}</dd><dt class="col-sm-4">Flagged posts</dt><dd class="col-sm-8">{{ n_flagged }}</dd></dl>
+  {% if target.is_active %}<form method="post" action="{% url 'administration:user_deactivate' target.pk %}">{% csrf_token %}<button class="btn btn-danger">Deactivate user</button></form>
+  {% else %}<form method="post" action="{% url 'administration:user_activate' target.pk %}">{% csrf_token %}<button class="btn btn-success">Activate user</button></form>{% endif %}
+</div>
+{% if recent_posts %}<div class="card p-3 mt-3"><h6>Recent posts</h6>{% for p in recent_posts %}<div class="comment"><a href="{% url 'administration:post_detail' p.pk %}" class="text-decoration-none">{{ p.post_content|truncatechars:90 }}</a>
+  {% if p.cyberbullying_status == "Flagged" %}<span class="badge flag-badge">Flagged</span>{% endif %}</div>{% endfor %}</div>{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-10T11:43:12+00:00",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.18",
+  "quick_run": false,
+  "seed": 42,
+  "tfidf_max_features": 50000,
+  "preprocessing": "inference.predict.clean_text + TfidfVectorizer(token_pattern=\"(?u)[\\\\w']+|[!?]+\", ngram_range=(1,2))",
+  "task": "cyberbullying detection (binary, advisory)",
+  "model_name": "Logistic Regression",
+  "dataset": "cyberbullying_original.csv",
+  "validation_f1": 0.9041686182669789,
+  "test_metrics": {
+    "accuracy": 0.8502862175253192,
+    "precision": 0.9622075584883023,
+    "recall": 0.8527379053694844,
+    "f1": 0.9041713641488163,
+    "pr_auc": 0.9844719367792959,
+    "roc_auc": 0.9259172925839592,
+    "threshold": 0.57
+  },
+  "limitation": "Labels describe bullying-type tweets in a public Twitter dataset, not a legal definition; advisory flag only."
+}

@@ -1,0 +1,23 @@
+:root { --brand:#5b5bd6; --brand-dark:#4343b8; --bg:#f3f4f9; --card:#fff; --muted:#6b7280; }
+body { background: var(--bg); color:#1f2937; }
+.navbar-brand { font-weight:700; letter-spacing:.2px; }
+.bg-brand { background: linear-gradient(120deg,#4f46e5,#7c3aed) !important; }
+.btn-brand { background:var(--brand); border-color:var(--brand); color:#fff; }
+.btn-brand:hover { background:var(--brand-dark); border-color:var(--brand-dark); color:#fff; }
+.card { border:0; border-radius:14px; box-shadow:0 1px 3px rgba(16,24,40,.08); }
+.avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; background:#e0e7ff; color:#4338ca;
+          display:inline-flex; align-items:center; justify-content:center; font-weight:700; flex:none; }
+.avatar-lg { width:96px; height:96px; font-size:2rem; }
+.avatar-sm { width:30px; height:30px; font-size:.8rem; }
+.post-img { max-height:420px; width:100%; object-fit:cover; border-radius:10px; }
+.emotion-badge { background:#eef2ff; color:#3730a3; font-weight:500; border:1px solid #c7d2fe; }
+.flag-badge { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+.post-text { white-space:pre-wrap; word-wrap:break-word; }
+.muted { color:var(--muted); }
+.comment { border-top:1px solid #eef0f4; padding:.6rem 0; }
+.sent-Positive { color:#15803d; } .sent-Negative { color:#b91c1c; } .sent-Neutral { color:#6b7280; }
+.chart-box { height:150px; position:relative; }
+.stat-card .display-6 { font-weight:700; }
+.hero { padding:4.5rem 0; background:linear-gradient(120deg,#4f46e5,#7c3aed); color:#fff; border-radius:0 0 28px 28px; }
+.feature-icon { font-size:1.8rem; color:var(--brand); }
+@media (max-width:576px) { .hero { padding:2.5rem 0; } }

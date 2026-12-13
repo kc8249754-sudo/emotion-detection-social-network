@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Feed{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="card p-3 mb-3">
+  <form method="post" action="{% url 'posts:create' %}" enctype="multipart/form-data">{% csrf_token %}
+    <div class="d-flex gap-2">{% include "_avatar.html" with u=request.user size="" %}
+      <textarea class="form-control" name="post_content" rows="3" maxlength="2000" placeholder="What's on your mind, {{ user.profile.display_name }}?" required></textarea></div>
+    <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+      <input class="form-control form-control-sm w-auto" type="file" name="image" accept="image/*">
+      <button class="btn btn-brand"><i class="bi bi-send"></i> Post</button></div>
+    <div class="muted small mt-1">Your post text is analysed for emotions and abusive content.</div>
+  </form></div>
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if tab == 'all' %}active{% endif %}" href="?tab=all">All</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'mine' %}active{% endif %}" href="?tab=mine">My posts</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'friends' %}active{% endif %}" href="?tab=friends">Friends' posts</a></li>
+</ul>
+{% for post in page.object_list %}{% include "posts/_post_card.html" %}
+{% empty %}<div class="card p-5 text-center muted"><i class="bi bi-chat-square-text display-6"></i><p class="mt-2 mb-0">Nothing here yet. Write a post or <a href="{% url 'friends:search' %}">add some friends</a>.</p></div>{% endfor %}
+{% if page.paginator.num_pages > 1 %}<nav><ul class="pagination justify-content-center">
+  {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?tab={{ tab }}&page={{ page.previous_page_number }}">Previous</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">Page {{ page.number }} of {{ page.paginator.num_pages }}</span></li>
+  {% if page.has_next %}<li class="page-item"><a class="page-link" href="?tab={{ tab }}&page={{ page.next_page_number }}">Next</a></li>{% endif %}
+</ul></nav>{% endif %}
+</div></div>
+{% endblock %}

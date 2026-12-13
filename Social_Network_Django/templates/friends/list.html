@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Friends{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7"><h5>Your friends ({{ friends|length }})</h5>
+{% for f in friends %}<div class="card p-3 mb-2"><div class="d-flex align-items-center gap-3">{% include "_avatar.html" with u=f size="" %}
+  <div class="flex-grow-1"><a class="fw-semibold text-decoration-none" href="{% url 'accounts:user_profile' f.username %}">{{ f.profile.display_name }}</a><div class="muted small">@{{ f.username }}</div></div></div></div>
+{% empty %}<div class="card p-4 text-center muted">No friends yet. <a href="{% url 'friends:search' %}">Find people</a> to connect with.</div>{% endfor %}
+</div></div>
+{% endblock %}

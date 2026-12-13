@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-10T11:43:12+00:00",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.18",
+  "quick_run": false,
+  "seed": 42,
+  "tfidf_max_features": 50000,
+  "preprocessing": "inference.predict.clean_text + TfidfVectorizer(token_pattern=\"(?u)[\\\\w']+|[!?]+\", ngram_range=(1,2))",
+  "task": "multi-label emotion detection",
+  "model_name": "Binary Relevance + Linear SVM",
+  "dataset": "downloader kit CSV (downloaded_datasets/goemotions, simplified, official splits)",
+  "validation_f1_macro": 0.46817683537393473,
+  "test_metrics": {
+    "subset_accuracy": 0.30455635491606714,
+    "precision_micro": 0.46800501882057716,
+    "recall_micro": 0.6489008382097106,
+    "f1_micro": 0.5438038436050364,
+    "precision_macro": 0.46048114860106754,
+    "recall_macro": 0.5255143276916364,
+    "f1_macro": 0.4613951805573065,
+    "hamming_loss": 0.04535272880596622,
+    "jaccard_samples": 0.48946688802803906,
+    "jaccard_micro": 0.373441339765177
+  },
+  "threshold_strategy": "per-label (tuned on validation)"
+}

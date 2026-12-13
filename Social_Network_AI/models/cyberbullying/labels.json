@@ -1,0 +1,9 @@
+{
+  "positive_index": 1,
+  "flagged_name": "Flagged",
+  "safe_name": "Safe",
+  "classes": {
+    "0": "Non-Cyberbullying",
+    "1": "Cyberbullying"
+  }
+}

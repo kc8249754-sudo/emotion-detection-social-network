@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Post {{ post.pk }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<a class="btn btn-link ps-0" href="{% url 'administration:posts' %}"><i class="bi bi-arrow-left"></i> All posts</a>
+<div class="card p-4 mb-3">
+  <div class="d-flex align-items-center gap-2 mb-2">{% include "_avatar.html" with u=post.user size="" %}
+    <div><div class="fw-semibold">{{ post.user.profile.display_name }} <span class="muted">@{{ post.user.username }}</span></div><div class="muted small">{{ post.posted_date|date:"d M Y H:i" }}</div></div></div>
+  <p class="post-text">{{ post.post_content }}</p>
+  {% if post.image %}<img class="post-img mb-3" src="{{ post.image.url }}" alt="">{% endif %}
+  <h6>Detected emotions</h6><div class="mb-3">{% for e in post.emotions.all %}<span class="badge emotion-badge me-1">{{ e.emotion_label|title }} {{ e.emotion_score|floatformat:2 }}</span>{% empty %}<span class="muted">None above threshold</span>{% endfor %}</div>
+  <h6>Cyberbullying detection</h6>
+  <p>{% if post.cyberbullying_status == "Flagged" %}<span class="badge flag-badge">Flagged</span>{% else %}<span class="badge text-bg-success">Safe</span>{% endif %}
+     prediction score: <strong>{{ post.cyberbullying_score|floatformat:3|default:"n/a" }}</strong> <span class="muted small">(advisory model output)</span></p>
+  <form method="post" action="{% url 'administration:post_delete' post.pk %}" onsubmit="return confirm('Delete this post permanently?');">{% csrf_token %}<button class="btn btn-danger"><i class="bi bi-trash"></i> Delete post</button></form>
+</div>
+<div class="card p-3"><h6>Comments ({{ post.comments.all|length }})</h6>
+  {% for c in post.comments.all %}<div class="comment"><span class="fw-semibold small">{{ c.user.username }}</span> <span class="small sent-{{ c.sentiment_label }}">· {{ c.sentiment_label }}</span><div>{{ c.comment_text }}</div></div>{% empty %}<div class="muted">No comments.</div>{% endfor %}</div>
+</div></div>
+{% endblock %}
